@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="420" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3CCBFF"/>
+      <stop offset="50%" stop-color="#4A6CFF"/>
+      <stop offset="100%" stop-color="#7A3CFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="240" rx="16" fill="url(#bg)"/>
+  <rect x="0" y="0" width="6" height="240" rx="3" fill="url(#accent)"/>
+  <g transform="translate(32,36) scale(0.9)">
+    <circle cx="30" cy="28" r="20" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M44 40 L54 54" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 26c0-3.3 2.7-6 6-6h4c3.3 0 6 2.7 6 6v2c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6v-2z" stroke="#4A6CFF" stroke-width="2" fill="none"/>
+    <path d="M30 30c0-3.3 2.7-6 6-6h4c3.3 0 6 2.7 6 6v2c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6v-2z" stroke="#7A3CFF" stroke-width="2" fill="none"/>
+  </g>
+  <text x="100" y="72" font-family="Sora, Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="0.1em" fill="#FFFFFF">LYNQ</text>
+  <text x="100" y="100" font-family="Inter, sans-serif" font-size="14" fill="#CBD5E1">Your Digital Headquarters</text>
+  <text x="32" y="148" font-family="Sora, Inter, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF">{{Full Name}}</text>
+  <text x="32" y="172" font-family="Inter, sans-serif" font-size="13" fill="#94A3B8">{{Title}} · {{Company}}</text>
+  <text x="32" y="198" font-family="Inter, sans-serif" font-size="12" fill="#4A6CFF">{{email}} · {{phone}}</text>
+  <text x="32" y="218" font-family="Inter, sans-serif" font-size="12" fill="#7A3CFF">ly-nq.it/{{username}}</text>
+</svg>

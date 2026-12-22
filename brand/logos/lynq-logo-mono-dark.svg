@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" fill="none" role="img" aria-label="LYNQ">
+  <g transform="translate(4,4) scale(0.875)">
+    <circle cx="30" cy="28" r="20" stroke="#0F172A" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    <path d="M44 40 L54 54" stroke="#0F172A" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M22 26c0-3.3 2.7-6 6-6h4c3.3 0 6 2.7 6 6v2c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6v-2z" stroke="#0F172A" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+    <path d="M30 30c0-3.3 2.7-6 6-6h4c3.3 0 6 2.7 6 6v2c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6v-2z" stroke="#0F172A" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  </g>
+  <text x="76" y="44" font-family="Sora, Inter, sans-serif" font-size="32" font-weight="700" letter-spacing="0.12em" fill="#0F172A">LYNQ</text>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "name": "linkly",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "build": "npm run build --prefix frontend",
+    "build:backend": "npm run build --prefix backend",
+    "build:all": "npm run build:backend && npm run build",
+    "db:init": "npm run db:init --prefix backend",
+    "test:regression": "npm run test:regression --prefix backend",
+    "lint": "npm run lint --prefix frontend",
+    "format": "npm run format --prefix frontend"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "brand": {
+    "name": "LYNQ",
+    "domain": "ly-nq.it",
+    "taglines": [
+      "Just LYNQ It.",
+      "One Profile. Unlimited Possibilities.",
+      "Connect Everything.",
+      "Grow Everywhere.",
+      "Your Digital Headquarters.",
+      "Link Everything. Switch Anything."
+    ]
+  },
+  "colors": {
+    "gradient": ["#3CCBFF", "#4A6CFF", "#7A3CFF"],
+    "background": { "dark": "#050816", "secondary": "#0F172A" },
+    "text": { "primary": "#FFFFFF", "secondary": "#CBD5E1" },
+    "accent": { "purple": "#A855F7" },
+    "semantic": { "success": "#22C55E", "warning": "#F59E0B", "error": "#EF4444" }
+  },
+  "typography": {
+    "primary": "Sora",
+    "fallback": "Inter",
+    "weights": [400, 500, 600, 700]
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "14px",
+    "xl": "18px",
+    "2xl": "24px",
+    "full": "9999px"
+  },
+  "spacing": {
+    "unit": 4,
+    "scale": [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96]
+  },
+  "shadows": {
+    "sm": "0 1px 2px rgb(5 8 22 / 0.06)",
+    "md": "0 4px 16px rgb(5 8 22 / 0.12)",
+    "lg": "0 12px 40px rgb(5 8 22 / 0.18)",
+    "glow": "0 0 40px rgb(74 108 255 / 0.35)"
+  }
+}

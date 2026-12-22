@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="LYNQ">
+  <defs>
+    <linearGradient id="lynq-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3CCBFF"/>
+      <stop offset="50%" stop-color="#4A6CFF"/>
+      <stop offset="100%" stop-color="#7A3CFF"/>
+    </linearGradient>
+  </defs>
+  <!-- Q ring -->
+  <circle cx="30" cy="28" r="20" stroke="url(#lynq-grad)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <!-- Q tail -->
+  <path d="M44 40 L54 54" stroke="url(#lynq-grad)" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- Interlocking chain link inside Q -->
+  <path d="M22 26c0-3.3 2.7-6 6-6h4c3.3 0 6 2.7 6 6v2c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6v-2z" stroke="#4A6CFF" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+  <path d="M30 30c0-3.3 2.7-6 6-6h4c3.3 0 6 2.7 6 6v2c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6v-2z" stroke="#7A3CFF" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,35 @@
+# CloudPanel SPA fix — ly-nq.it ONLY (not api.ly-nq.it)
+#
+# ERROR: duplicate location "/" means you added lynq-spa.conf to api.ly-nq.it.
+# Remove it from the API vhost and add it to the FRONTEND vhost instead.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# api.ly-nq.it — Node API (NO lynq-spa.conf, NO index index.html)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# CloudPanel → Sites → api.ly-nq.it → Vhost
+# Keep only proxy_pass in location /. Remove any include of lynq-spa.conf.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# ly-nq.it — React frontend (add SPA include here)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# CloudPanel → Sites → ly-nq.it → Vhost
+#
+# Add DIRECTLY ABOVE {{settings}}:
+#
+#   include /home/ly-nq/htdocs/ly-nq.it/lynq-spa.conf;
+#
+# Save, then test: https://ly-nq.it/vjenterprises
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# ALTERNATIVE — paste into ly-nq.it Vhost instead of include
+# ─────────────────────────────────────────────────────────────────────────────
+#
+#   index index.html;
+#
+#   location / {
+#       try_files $uri $uri/ /index.html;
+#   }
+#
+# (Only on ly-nq.it — never on api.ly-nq.it.)

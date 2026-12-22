@@ -1,0 +1,103 @@
+/**
+ * LYNQ — Typography System
+ * Primary: Sora · Fallback: Inter
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap");
+
+:root {
+  --lynq-font-sans: "Sora", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --lynq-font-mono: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+
+  /* Hero */
+  --lynq-text-hero-size: clamp(2.75rem, 5vw + 1rem, 4.5rem);
+  --lynq-text-hero-weight: 700;
+  --lynq-text-hero-leading: 1.05;
+  --lynq-text-hero-tracking: -0.03em;
+
+  /* Headings */
+  --lynq-text-h1-size: 2.25rem;
+  --lynq-text-h1-weight: 700;
+  --lynq-text-h1-leading: 1.15;
+  --lynq-text-h1-tracking: -0.025em;
+
+  --lynq-text-h2-size: 1.875rem;
+  --lynq-text-h2-weight: 600;
+  --lynq-text-h2-leading: 1.2;
+  --lynq-text-h2-tracking: -0.02em;
+
+  --lynq-text-h3-size: 1.5rem;
+  --lynq-text-h3-weight: 600;
+  --lynq-text-h3-leading: 1.25;
+  --lynq-text-h3-tracking: -0.015em;
+
+  --lynq-text-h4-size: 1.25rem;
+  --lynq-text-h4-weight: 600;
+  --lynq-text-h4-leading: 1.3;
+
+  /* Dashboard */
+  --lynq-text-page-title-size: 1.5rem;
+  --lynq-text-page-title-weight: 600;
+  --lynq-text-section-size: 0.875rem;
+  --lynq-text-section-weight: 600;
+  --lynq-text-section-tracking: 0.04em;
+  --lynq-text-body-size: 0.875rem;
+  --lynq-text-body-weight: 400;
+  --lynq-text-body-leading: 1.5;
+  --lynq-text-caption-size: 0.75rem;
+  --lynq-text-caption-weight: 500;
+
+  /* Cards */
+  --lynq-text-card-title-size: 1rem;
+  --lynq-text-card-title-weight: 600;
+  --lynq-text-card-metric-size: 1.75rem;
+  --lynq-text-card-metric-weight: 700;
+  --lynq-text-card-metric-tracking: -0.02em;
+
+  /* Buttons */
+  --lynq-text-button-lg-size: 0.9375rem;
+  --lynq-text-button-lg-weight: 600;
+  --lynq-text-button-size: 0.875rem;
+  --lynq-text-button-weight: 600;
+  --lynq-text-button-sm-size: 0.8125rem;
+  --lynq-text-button-sm-weight: 600;
+}
+
+.lynq-hero {
+  font-family: var(--lynq-font-sans);
+  font-size: var(--lynq-text-hero-size);
+  font-weight: var(--lynq-text-hero-weight);
+  line-height: var(--lynq-text-hero-leading);
+  letter-spacing: var(--lynq-text-hero-tracking);
+}
+
+.lynq-h1 {
+  font-family: var(--lynq-font-sans);
+  font-size: var(--lynq-text-h1-size);
+  font-weight: var(--lynq-text-h1-weight);
+  line-height: var(--lynq-text-h1-leading);
+  letter-spacing: var(--lynq-text-h1-tracking);
+}
+
+.lynq-page-title {
+  font-family: var(--lynq-font-sans);
+  font-size: var(--lynq-text-page-title-size);
+  font-weight: var(--lynq-text-page-title-weight);
+  letter-spacing: -0.02em;
+}
+
+.lynq-section-label {
+  font-family: var(--lynq-font-sans);
+  font-size: var(--lynq-text-section-size);
+  font-weight: var(--lynq-text-section-weight);
+  letter-spacing: var(--lynq-text-section-tracking);
+  text-transform: uppercase;
+  color: var(--lynq-slate-400);
+}
+
+.lynq-metric {
+  font-family: var(--lynq-font-sans);
+  font-size: var(--lynq-text-card-metric-size);
+  font-weight: var(--lynq-text-card-metric-weight);
+  letter-spacing: var(--lynq-text-card-metric-tracking);
+}

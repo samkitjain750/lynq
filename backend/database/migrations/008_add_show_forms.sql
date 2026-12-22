@@ -1,0 +1,2 @@
+ALTER TABLE themes
+ADD COLUMN show_forms TINYINT(1) NOT NULL DEFAULT 1 AFTER show_footer;

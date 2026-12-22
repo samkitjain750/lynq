@@ -1,0 +1,319 @@
+LINKLY PROJECT OVERVIEW
+=======================
+
+Last Updated: 2026-06-17
+
+1) WHAT THIS PROJECT IS
+-----------------------
+Linkly is a full-stack link-in-bio SaaS platform (Linktree-style) with:
+- Public profile pages
+- Creator dashboard for managing links/design/analytics
+- Platform modules (partner referrals, commissions, CRM, QR, billing)
+- Separate Super Admin control center for platform-wide operations
+
+
+2) TECH STACK (CURRENT IMPLEMENTATION)
+--------------------------------------
+Frontend:
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- React Router
+- TanStack Query
+- Axios
+- Recharts
+- DND Kit
+
+Backend:
+- Node.js
+- Express 5
+- TypeScript
+- mysql2 (raw SQL)
+- JWT access + refresh flow
+- bcrypt
+- Multer
+- Zod
+
+Database:
+- MySQL
+- SQL migrations in backend/database/migrations
+- Managed locally via DBeaver
+
+Note:
+- Prisma is NOT currently integrated in this codebase.
+
+
+3) REPO STRUCTURE
+-----------------
+Root:
+- frontend/   (React app)
+- backend/    (Express API)
+- docs/       (project docs and protocols)
+
+Backend key folders:
+- backend/src/routes
+- backend/src/db
+- backend/src/lib
+- backend/src/middleware
+- backend/database/mysql-schema.sql
+- backend/database/migrations
+- backend/scripts
+
+Frontend key folders:
+- frontend/src/pages
+- frontend/src/components
+- frontend/src/contexts
+- frontend/src/layouts
+- frontend/src/lib
+
+
+4) AUTH + ROLE MODEL
+--------------------
+Auth:
+- Register: fullName, username, email, password
+- Login: email, password
+- JWT access token + refresh token flow
+
+Roles currently used in app logic:
+- owner/user/partner/admin (creator-side roles)
+- super_admin (platform owner role)
+
+Routing behavior:
+- super_admin -> /super-admin/dashboard
+- non-super-admin -> /admin/links (creator dashboard flow)
+
+
+5) TWO DASHBOARDS (SEPARATED)
+-----------------------------
+A) CREATOR / USER DASHBOARD
+Base route: /admin/*
+
+Main routes:
+- /admin/overview
+- /admin/links
+- /admin/design
+- /admin/analytics
+- /admin/socials
+- /admin/subscribe
+- /admin/partner
+- /admin/crm
+- /admin/qr-studio
+- /admin/billing
+- /admin/profile
+- /admin/settings
+
+Creator-side capabilities include:
+- Link management (CRUD, order, schedule, featured, thumbnails)
+- Theme/design customization + preview
+- Social links
+- Subscribe settings
+- Analytics (views/clicks)
+- Partner portal
+- CRM leads
+- QR Studio
+- Billing plans/subscription
+
+
+B) SUPER ADMIN DASHBOARD
+Base route: /super-admin/*
+
+Main routes:
+- /super-admin/dashboard
+- /super-admin/users
+- /super-admin/partners
+- /super-admin/subscriptions
+- /super-admin/revenue
+- /super-admin/analytics
+- /super-admin/transactions
+- /super-admin/crm
+- /super-admin/support
+- /super-admin/admins
+- /super-admin/system
+- /super-admin/audit-logs
+
+Super Admin shell is separate from creator shell:
+- Different sidebar
+- No creator checklist/profile URL actions
+- Platform-level visibility and controls
+
+
+6) PUBLIC WEBSITE + PROFILE
+---------------------------
+Public marketing routes:
+- /
+- /templates
+- /marketplace
+- /learn
+- /pricing
+
+Public profile routes:
+- /:username
+- /:username/:linkSlug
+
+Important rule:
+- super_admin users are blocked from public profile endpoints.
+
+
+7) PLATFORM MODULES (FEATURE-FLAGGED)
+-------------------------------------
+Feature flags in backend env:
+- ENABLE_PARTNER_PORTAL
+- ENABLE_COMMISSION_LEDGER
+- ENABLE_CRM
+- ENABLE_QR_V2
+- ENABLE_BILLING
+
+When disabled:
+- Related routes return feature-disabled behavior and do not affect existing core functionality.
+
+Core platform API namespace:
+- /api/platform/*
+
+Module routes:
+- /api/platform/referrals
+- /api/platform/commissions
+- /api/platform/leads
+- /api/platform/qr
+- /api/platform/billing
+- /api/platform/admin/*
+
+
+8) COMMISSION LOGIC (CURRENT)
+-----------------------------
+Current implemented rule:
+- Commission is created only when a referred business activates a PAID plan.
+- No commission is created just on signup.
+
+Flow:
+1) Partner shares referral code/link
+2) Business signs up with referral code
+3) Business upgrades/subscribes to paid plan
+4) Commission entry is created (if not already credited for paid activation)
+
+Commission statuses:
+- pending
+- approved
+- paid
+- rejected
+
+Super Admin can review/update status via admin commission endpoints.
+
+
+9) BILLING + PLAN DEFINITIONS (CURRENT)
+---------------------------------------
+Seeded plans:
+- free
+- pro
+- business
+
+Feature sets are stored in subscription_plans.features_json and updated via migrations.
+
+Billing endpoints:
+- GET /api/platform/billing/plans
+- GET /api/platform/billing/subscription
+- POST /api/platform/billing/subscribe
+
+
+10) SUPER ADMIN API (PLATFORM-WIDE DATA)
+----------------------------------------
+Under /api/platform/admin:
+- /overview
+- /users
+- /partners
+- /subscriptions
+- /revenue
+- /analytics
+- /transactions
+- /crm
+- /support
+- /admins
+- /system
+- /audit-logs
+
+Used by /super-admin/* pages for platform owner views.
+
+
+11) DATABASE (MAIN TABLES IN USE)
+---------------------------------
+Core:
+- users
+- refresh_tokens
+- links
+- social_links
+- themes
+- saved_themes
+- profile_views
+- link_clicks
+
+Platform modules:
+- campus_partners
+- partner_businesses
+- commission_ledger
+- crm_leads
+- qr_assets
+- subscription_plans
+- user_subscriptions
+- platform_events
+
+Other:
+- subscribe_settings / subscribers (if enabled in existing migrations)
+
+
+12) KEY MIGRATIONS ADDED RECENTLY
+---------------------------------
+- 006_platform_foundation.sql
+- 007_seed_subscription_plans.sql
+- 008_add_show_forms.sql
+- 009_update_subscription_features.sql
+
+
+13) HOW TO RUN LOCALLY
+----------------------
+Backend:
+1) cd backend
+2) npm install
+3) npm run db:init
+4) npm run dev
+
+Frontend:
+1) cd frontend
+2) npm install
+3) npm run dev
+
+Default local URLs:
+- API: http://localhost:3011
+- App: http://localhost:5173
+
+
+14) SUPER ADMIN LOCAL ACCOUNT
+-----------------------------
+A helper script exists:
+- backend/scripts/create-super-admin.mjs
+
+Run:
+- npm run create:super-admin  (inside backend)
+
+Default script output credentials:
+- email: superadmin@linkly.local
+- password: Admin@12345
+
+
+15) PROJECT STATUS SUMMARY
+--------------------------
+- Core creator flow works (links/design/socials/analytics/subscribe).
+- Platform modules are scaffolded and connected.
+- Super Admin app is separated with dedicated routing and shell.
+- Super Admin dashboard + data endpoints exist.
+- Several super-admin sections currently render data views and can be iteratively upgraded into richer CRUD UIs.
+
+
+16) KNOWN GAPS / NEXT STEPS
+---------------------------
+- Deeper CRUD workflows per super-admin module (users, support, admins, etc.).
+- Better visual tables/charts with pagination, filtering, and actions everywhere.
+- Payment gateway integration (Razorpay/Stripe webhooks) for production billing.
+- Optional migration to Prisma if desired by product/engineering direction.
+- Stronger audit log and permissions matrix for non-super-admin platform operators.
+

@@ -1,0 +1,125 @@
+/**
+ * LYNQ — Brand Color System
+ * Premium digital identity platform · ly-nq.it
+ */
+
+:root {
+  /* ── Brand gradient anchors ── */
+  --lynq-cyan: #3ccbff;
+  --lynq-blue: #4a6cff;
+  --lynq-purple: #7a3cff;
+  --lynq-accent-purple: #a855f7;
+
+  /* ── Surfaces ── */
+  --lynq-bg-dark: #050816;
+  --lynq-bg-secondary: #0f172a;
+  --lynq-text-primary: #ffffff;
+  --lynq-text-secondary: #cbd5e1;
+
+  /* ── Semantic ── */
+  --lynq-success: #22c55e;
+  --lynq-warning: #f59e0b;
+  --lynq-error: #ef4444;
+
+  /* ── Gradients ── */
+  --lynq-gradient-primary: linear-gradient(135deg, var(--lynq-cyan) 0%, var(--lynq-blue) 50%, var(--lynq-purple) 100%);
+  --lynq-gradient-glow: radial-gradient(ellipse 80% 60% at 50% -20%, rgb(74 108 255 / 0.35), transparent 70%);
+  --lynq-gradient-surface: linear-gradient(180deg, rgb(15 23 42 / 0.8) 0%, rgb(5 8 22 / 0.95) 100%);
+
+  /* ── Cyan scale ── */
+  --lynq-cyan-50: #e8faff;
+  --lynq-cyan-100: #c9f3ff;
+  --lynq-cyan-200: #9ae8ff;
+  --lynq-cyan-300: #6bddff;
+  --lynq-cyan-400: #3ccbff;
+  --lynq-cyan-500: #0eb8f5;
+  --lynq-cyan-600: #0093c7;
+  --lynq-cyan-700: #00719a;
+  --lynq-cyan-800: #00506d;
+  --lynq-cyan-900: #003244;
+
+  /* ── Blue scale ── */
+  --lynq-blue-50: #eef2ff;
+  --lynq-blue-100: #dde6ff;
+  --lynq-blue-200: #b8c9ff;
+  --lynq-blue-300: #8aa3ff;
+  --lynq-blue-400: #5c7dff;
+  --lynq-blue-500: #4a6cff;
+  --lynq-blue-600: #3450db;
+  --lynq-blue-700: #283fb0;
+  --lynq-blue-800: #1e2f85;
+  --lynq-blue-900: #141f5a;
+
+  /* ── Purple scale ── */
+  --lynq-purple-50: #f3eeff;
+  --lynq-purple-100: #e4d9ff;
+  --lynq-purple-200: #c9b3ff;
+  --lynq-purple-300: #a882ff;
+  --lynq-purple-400: #8b52ff;
+  --lynq-purple-500: #7a3cff;
+  --lynq-purple-600: #6228e0;
+  --lynq-purple-700: #4c1fb3;
+  --lynq-purple-800: #371787;
+  --lynq-purple-900: #230f5c;
+
+  /* ── Slate (neutral) scale ── */
+  --lynq-slate-50: #f8fafc;
+  --lynq-slate-100: #f1f5f9;
+  --lynq-slate-200: #e2e8f0;
+  --lynq-slate-300: #cbd5e1;
+  --lynq-slate-400: #94a3b8;
+  --lynq-slate-500: #64748b;
+  --lynq-slate-600: #475569;
+  --lynq-slate-700: #334155;
+  --lynq-slate-800: #1e293b;
+  --lynq-slate-900: #0f172a;
+  --lynq-slate-950: #050816;
+
+  /* ── Accent purple scale ── */
+  --lynq-violet-50: #faf5ff;
+  --lynq-violet-100: #f3e8ff;
+  --lynq-violet-200: #e9d5ff;
+  --lynq-violet-300: #d8b4fe;
+  --lynq-violet-400: #c084fc;
+  --lynq-violet-500: #a855f7;
+  --lynq-violet-600: #9333ea;
+  --lynq-violet-700: #7e22ce;
+  --lynq-violet-800: #6b21a8;
+  --lynq-violet-900: #581c87;
+
+  /* ── Success scale ── */
+  --lynq-green-50: #f0fdf4;
+  --lynq-green-100: #dcfce7;
+  --lynq-green-200: #bbf7d0;
+  --lynq-green-300: #86efac;
+  --lynq-green-400: #4ade80;
+  --lynq-green-500: #22c55e;
+  --lynq-green-600: #16a34a;
+  --lynq-green-700: #15803d;
+  --lynq-green-800: #166534;
+  --lynq-green-900: #14532d;
+
+  /* ── Warning scale ── */
+  --lynq-amber-50: #fffbeb;
+  --lynq-amber-100: #fef3c7;
+  --lynq-amber-200: #fde68a;
+  --lynq-amber-300: #fcd34d;
+  --lynq-amber-400: #fbbf24;
+  --lynq-amber-500: #f59e0b;
+  --lynq-amber-600: #d97706;
+  --lynq-amber-700: #b45309;
+  --lynq-amber-800: #92400e;
+  --lynq-amber-900: #78350f;
+
+  /* ── Error scale ── */
+  --lynq-red-50: #fef2f2;
+  --lynq-red-100: #fee2e2;
+  --lynq-red-200: #fecaca;
+  --lynq-red-300: #fca5a5;
+  --lynq-red-400: #f87171;
+  --lynq-red-500: #ef4444;
+  --lynq-red-600: #dc2626;
+  --lynq-red-700: #b91c1c;
+  --lynq-red-800: #991b1b;
+  --lynq-red-900: #7f1d1d;
+}

@@ -1,0 +1,24 @@
+# CloudPanel API reverse proxy — api.ly-nq.it
+#
+# CloudPanel → Sites → api.ly-nq.it → Vhost
+# Add inside the server { } block (after {{settings}} or in Custom Nginx config):
+#
+#   location / {
+#       proxy_pass http://127.0.0.1:3000;
+#       proxy_http_version 1.1;
+#       proxy_set_header Host $host;
+#       proxy_set_header X-Real-IP $remote_addr;
+#       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+#       proxy_set_header X-Forwarded-Proto $scheme;
+#       client_max_body_size 20M;
+#       client_body_timeout 120s;
+#       proxy_read_timeout 120s;
+#       proxy_send_timeout 120s;
+#       proxy_request_buffering on;
+#   }
+#
+#   include /home/ly-nq-api/htdocs/api.ly-nq.it/lynq-api-headers.conf;
+#
+# Save and reload nginx. API health: https://api.ly-nq.it/api/health
+#
+# CloudPanel Node.js sites proxy to port 3000 by default (deploy script starts the app there).
